@@ -511,8 +511,8 @@
         "GitHub Actions",
         "GitHub Pages"
       ],
-      "source": "https://github.com/atahankilc/north-star",
-      "live": "https://atahankilc.github.io/north-star/",
+      "source": "https://github.com/atem-lab/north-star",
+      "live": "https://atem-lab.com/north-star/",
       "architecture": {
         "summary": "A static single-page app on GitHub Pages with no server of its own. The browser talks to Firebase directly, and Firebase's security rules decide who can read and write what.",
         "flow": [

@@ -49,7 +49,7 @@ window.CONTENT = {
       id: "northstar", title: "North Star", year: "2026", kind: "Product",
       blurb: "Real-time collaborative ideation workspace: post-its, structure, competitor feature matrices — rendered in a 3D ASCII aesthetic.",
       stack: ["TypeScript", "React", "Vite", "three.js", "React Three Fiber", "custom ASCII effect", "Zustand", "React Router", "Motion", "Firebase Auth (Google)", "Cloud Firestore", "Firebase Realtime Database", "Cloud Functions", "Firestore security rules", "Firebase Emulator Suite", "fflate", "OpenAI (bring your own key)", "GitHub Actions", "GitHub Pages"],
-      link: "https://github.com/atahankilc/north-star", live: "https://atahankilc.github.io/north-star/", shape: "star",
+      link: "https://github.com/atem-lab/north-star", live: "https://atem-lab.com/north-star/", shape: "star",
     },
     {
       id: "steward", title: "Steward", year: "2026—", kind: "Product",
