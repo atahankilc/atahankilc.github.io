@@ -303,7 +303,8 @@ const W = {
         if (side) for (let i = 0; i < Math.max(left.length, right.length); i++) { const l = left[i] || []; rows.push([...l, S(" ".repeat(lw - rowLen(l) + 4)), ...(right[i] || [])]); }
         else rows.push(...left, ...(right.length ? [[], ...right] : []));
         if (r.tags.length) rows.push([], ...flow(r.tags.flatMap((t) => [S(NB(`[${t}]`), DIM), gap()]), iw));
-        if (r.project) rows.push([], ...flow([btn(`${P[r.project].title} project ›`, "role:" + r.project, () => ask(`tell me about ${P[r.project].title}`))], iw));
+        if (r.url || r.project) rows.push([], ...flow([...(r.url ? [btn(`${r.url.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗`, "role:url", () => window.open(r.url, "_blank", "noopener")), gap()] : []),
+          ...(r.project ? [btn(`${P[r.project].title} project ›`, "role:" + r.project, () => ask(`tell me about ${P[r.project].title}`))] : [])], iw));
         return rows;
       }, cols, cols);
     },

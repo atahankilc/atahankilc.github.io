@@ -104,6 +104,7 @@ window.CONTENT = {
   roles: {
     startup: {
       org: "ATEM · Manage&More", role: "Co-founder", where: "Munich",
+      url: "https://atem-lab.com", project: "northstar",
       story: "Co-founding ATEM (atem-lab.com) with Melike Köse: a software lab in Munich, built within UnternehmerTUM's Manage&More. ATEM builds tools that give AI the context it needs to be useful at work. Its first product, North Star, is live: one workspace for an idea and an AI agent that knows all of it. Next is Orrery, the context layer for AI.",
       did: ["North Star, live at north-star.atem-lab.com: canvas, tasks and conversations for an idea, with an agent that answers from all of it.", "Orrery, the context layer for AI: coming soon, with a waitlist on atem-lab.com.", "atem-lab.com itself and the lab's shared design kit."],
       tags: ["TypeScript", "React", "three.js", "Firebase", "LLM agents"],
