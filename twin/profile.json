@@ -10,14 +10,16 @@
   "about": [
     "AI & full-stack software engineer in Munich. I build AI products end to end: the agent and LLM layer, the React and React Native front ends people touch, and the back ends that keep the answers honest.",
     "Since April 2026 I've been building BugSense for my M.Sc. thesis at TUM: the software of an AI-based UTI diagnostic. A mini-incubator images a paper cassette, a model proposes infection, species and bacterial load, and a clinician approves, edits or rejects every result before it goes anywhere. Instead of a 48–72 hour lab culture, the answer comes back the same day. Under EU law that makes it both an in-vitro diagnostic (IVDR) and a high-risk AI system (AI Act).",
-    "In November 2026 I took first place twice in a row: in the Reonic challenge with OnlyPanels (solar, battery and heat-pump designs an expert planner would sign), and at Sphere Forge #1 with an agent that turns a design brief and eight rendered views into a STEP solid.",
+    "Since October 2026 I'm co-founding ATEM (atem-lab.com), a software lab in Munich built within UnternehmerTUM's Manage&More. We build tools that give AI the context it needs to be useful at work: North Star is live, Orrery is next.",
+    "In November 2026 I took first place twice in a row: in the Reonic challenge with OnlyPanels (solar, battery and heat-pump designs an expert planner would sign), and at Sphere Forge #1 with an agent that turns a design brief and eight rendered views into a STEP solid. Our team also came second at the AI Under Construction hackathon with Polier, an estimating assistant for construction tenders.",
     "Alongside the thesis I'm a working student at CHECK24, building the customer area and aftersales for CHECK24 Autoteile across PHP/Symfony, React and SQL. Before that: a year and a half at NextAim shipping web, iOS and Android apps with AI chat on Azure-hosted LLMs, and two and a half years at HAVELSAN on NATO-standard simulators and real-time C++."
   ],
   "now": [
+    "Co-founder @ ATEM, a software lab (atem-lab.com)",
     "Full-stack @ CHECK24 Autoteile",
     "M.Sc. Informatics @ TUM — thesis on BugSense",
     "Building Harmos, an AI-native CAD platform",
-    "1st place twice in Nov 2026: Reonic challenge (OnlyPanels) and Sphere Forge #1 (Prompt-to-CAD)"
+    "1st place twice in Nov 2026: Reonic challenge (OnlyPanels) and Sphere Forge #1 (Prompt-to-CAD); 2nd at AI Under Construction (Polier)"
   ],
   "languages": [
     [
@@ -172,9 +174,9 @@
       "date": "2026-10",
       "end": "now",
       "lane": "work",
-      "title": "Granat · Manage&More",
+      "title": "ATEM · Manage&More",
       "role": "Co-founder",
-      "text": "Co-founding Granat in UnternehmerTUM's Manage&More: a context layer for AI.",
+      "text": "Co-founding ATEM (atem-lab.com), a software lab in UnternehmerTUM's Manage&More: tools that give AI the context it needs. North Star is live, Orrery (the context layer for AI) is next.",
       "tags": []
     },
     {
@@ -485,11 +487,70 @@
       }
     },
     {
+      "id": "polier",
+      "title": "Polier",
+      "kind": "Product",
+      "award": "2nd place · AI Under Construction",
+      "when": "Nov 2026",
+      "blurb": "An estimating assistant for German construction tenders. Upload a bill of quantities (GAEB or PDF) and see its errors, risks and change-order potential item by item, each with the quoted text behind it; then prices from past bids and questions for the client.",
+      "stack": [
+        "Python 3.12",
+        "FastAPI",
+        "Pydantic",
+        "SQLAlchemy",
+        "PostgreSQL",
+        "Claude API",
+        "GAEB XML / GAEB 90 parsing",
+        "PyMuPDF",
+        "openpyxl",
+        "TypeScript",
+        "React 19",
+        "Vite",
+        "three.js",
+        "pdf.js",
+        "Docker",
+        "pytest",
+        "uv"
+      ],
+      "source": "https://github.com/melikek0se/construction-hackathon",
+      "live": null,
+      "architecture": {
+        "summary": "Second place at the AI Under Construction hackathon (Challenge A), built by a team of three in a weekend. An estimator gets a tender's bill of quantities and must decide what to price, what to question and where the risk sits. Rules find the trouble first; every finding carries an item number and the quoted passage, or it isn't shown.",
+        "flow": [
+          "Tender mail",
+          "GAEB / PDF",
+          "Checks",
+          "Findings",
+          "Questions",
+          "Prices",
+          "Bid"
+        ],
+        "parts": [
+          [
+            "parsers",
+            "GAEB XML, GAEB 90, PDF with a text layer and Excel into one LV tree of sections and items"
+          ],
+          [
+            "checks",
+            "deterministic rules and a missing-item check first, then Claude for contradictions and unclear scope"
+          ],
+          [
+            "web/",
+            "React + three.js: a map of the whole LV with the problem items in place, the PDF beside it"
+          ]
+        ],
+        "decisions": [
+          "No evidence, no finding: \"nothing found\" and \"no reliable price\" are valid results.",
+          "The LV text stays German and is never translated in place."
+        ]
+      }
+    },
+    {
       "id": "northstar",
       "title": "North Star",
-      "kind": "Product",
+      "kind": "Product · ATEM",
       "when": "2026",
-      "blurb": "Real-time collaborative ideation workspace: post-its, structure, competitor feature matrices — rendered in a 3D ASCII aesthetic.",
+      "blurb": "ATEM's first product: one real-time workspace for an idea (its canvas, tasks and conversations) and an AI agent that knows all of it. Cards, evidence, competitor feature matrices, rendered in a 3D ASCII aesthetic.",
       "stack": [
         "TypeScript",
         "React",
@@ -511,7 +572,7 @@
         "GitHub Actions",
         "GitHub Pages"
       ],
-      "source": "https://github.com/atem-lab/north-star",
+      "source": "https://github.com/atem-lab/north-star-app",
       "live": "https://atem-lab.com/north-star/",
       "architecture": {
         "summary": "A static single-page app on GitHub Pages with no server of its own. The browser talks to Firebase directly, and Firebase's security rules decide who can read and write what.",

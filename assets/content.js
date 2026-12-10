@@ -11,18 +11,20 @@ window.CONTENT = {
   about: [
     "AI & full-stack software engineer in Munich. I build AI products end to end: the agent and LLM layer, the React and React Native front ends people touch, and the back ends that keep the answers honest.",
     "Since April 2026 I've been building BugSense for my M.Sc. thesis at TUM: the software of an AI-based UTI diagnostic. A mini-incubator images a paper cassette, a model proposes infection, species and bacterial load, and a clinician approves, edits or rejects every result before it goes anywhere. Instead of a 48–72 hour lab culture, the answer comes back the same day. Under EU law that makes it both an in-vitro diagnostic (IVDR) and a high-risk AI system (AI Act).",
-    "In November 2026 I took first place twice in a row: in the Reonic challenge with OnlyPanels (solar, battery and heat-pump designs an expert planner would sign), and at Sphere Forge #1 with an agent that turns a design brief and eight rendered views into a STEP solid.",
+    "Since October 2026 I'm co-founding ATEM (atem-lab.com), a software lab in Munich built within UnternehmerTUM's Manage&More. We build tools that give AI the context it needs to be useful at work: North Star is live, Orrery is next.",
+    "In November 2026 I took first place twice in a row: in the Reonic challenge with OnlyPanels (solar, battery and heat-pump designs an expert planner would sign), and at Sphere Forge #1 with an agent that turns a design brief and eight rendered views into a STEP solid. Our team also came second at the AI Under Construction hackathon with Polier, an estimating assistant for construction tenders.",
     "Alongside the thesis I'm a working student at CHECK24, building the customer area and aftersales for CHECK24 Autoteile across PHP/Symfony, React and SQL. Before that: a year and a half at NextAim shipping web, iOS and Android apps with AI chat on Azure-hosted LLMs, and two and a half years at HAVELSAN on NATO-standard simulators and real-time C++.",
   ],
   now: [
+    "Co-founder @ ATEM, a software lab (atem-lab.com)",
     "Full-stack @ CHECK24 Autoteile",
     "M.Sc. Informatics @ TUM — thesis on BugSense",
     "Building Harmos, an AI-native CAD platform",
-    "1st place twice in Nov 2026: Reonic challenge (OnlyPanels) and Sphere Forge #1 (Prompt-to-CAD)",
+    "1st place twice in Nov 2026: Reonic challenge (OnlyPanels) and Sphere Forge #1 (Prompt-to-CAD); 2nd at AI Under Construction (Polier)",
   ],
   // the whoami card: three short columns instead of the about paragraphs (project ids make a line clickable)
   glance: [
-    { title: "now", items: [["CHECK24 Autoteile", "full-stack · PHP · React · SQL"], ["TUM", "M.Sc. Informatics"], ["★ 1st place · OnlyPanels", "Reonic challenge 2026", "onlypanels"], ["★ 1st place · Prompt-to-CAD", "Sphere Forge #1", "forge"]] },
+    { title: "now", items: [["ATEM · co-founder", "software lab · atem-lab.com"], ["CHECK24 Autoteile", "full-stack · PHP · React · SQL"], ["TUM", "M.Sc. Informatics"], ["★ 1st place · OnlyPanels", "Reonic challenge 2026", "onlypanels"], ["★ 1st place · Prompt-to-CAD", "Sphere Forge #1", "forge"]] },
     { title: "building", items: [["BugSense · M.Sc. thesis", "AI-based UTI diagnostic: a model reads an imaged cassette, a clinician approves every result. Same-day answer instead of a 48–72\u00a0h lab culture.", "bugsense"]] },
     { title: "before", items: [["NextAim · 1.5 y", "web · iOS · Android · LLM chat"], ["HAVELSAN · 2.5 y", "NATO simulators · real-time C++"]] },
   ],
@@ -46,10 +48,16 @@ window.CONTENT = {
       link: "https://github.com/atahankilc/sphere-hackathon", live: null, shape: "cube",
     },
     {
-      id: "northstar", title: "North Star", year: "2026", kind: "Product",
-      blurb: "Real-time collaborative ideation workspace: post-its, structure, competitor feature matrices — rendered in a 3D ASCII aesthetic.",
+      id: "polier", title: "Polier", year: "2026", kind: "Product", award: "2nd place · AI Under Construction",
+      blurb: "An estimating assistant for German construction tenders. Upload a bill of quantities (GAEB or PDF) and see its errors, risks and change-order potential item by item, each with the quoted text behind it; then prices from past bids and questions for the client.",
+      stack: ["Python 3.12", "FastAPI", "Pydantic", "SQLAlchemy", "PostgreSQL", "Claude API", "GAEB XML / GAEB 90 parsing", "PyMuPDF", "openpyxl", "TypeScript", "React 19", "Vite", "three.js", "pdf.js", "Docker", "pytest", "uv"],
+      link: "https://github.com/melikek0se/construction-hackathon", live: null, shape: "hardhat",
+    },
+    {
+      id: "northstar", title: "North Star", year: "2026", kind: "Product · ATEM",
+      blurb: "ATEM's first product: one real-time workspace for an idea (its canvas, tasks and conversations) and an AI agent that knows all of it. Cards, evidence, competitor feature matrices, rendered in a 3D ASCII aesthetic.",
       stack: ["TypeScript", "React", "Vite", "three.js", "React Three Fiber", "custom ASCII effect", "Zustand", "React Router", "Motion", "Firebase Auth (Google)", "Cloud Firestore", "Firebase Realtime Database", "Cloud Functions", "Firestore security rules", "Firebase Emulator Suite", "fflate", "OpenAI (bring your own key)", "GitHub Actions", "GitHub Pages"],
-      link: "https://github.com/atem-lab/north-star", live: "https://atem-lab.com/north-star/", shape: "star",
+      link: "https://github.com/atem-lab/north-star-app", live: "https://atem-lab.com/north-star/", shape: "star",
     },
     {
       id: "steward", title: "Steward", year: "2026—", kind: "Product",
@@ -95,10 +103,10 @@ window.CONTENT = {
   // the full story behind each timeline bar (shown when a bar is clicked); keys match GANTT in index.html
   roles: {
     startup: {
-      org: "Granat · Manage&More", role: "Co-founder", where: "Munich",
-      story: "Co-founding Granat with a friend in UnternehmerTUM's Manage&More: a context layer for AI.",
-      did: [],
-      tags: [],
+      org: "ATEM · Manage&More", role: "Co-founder", where: "Munich",
+      story: "Co-founding ATEM (atem-lab.com) with Melike Köse: a software lab in Munich, built within UnternehmerTUM's Manage&More. ATEM builds tools that give AI the context it needs to be useful at work. Its first product, North Star, is live: one workspace for an idea and an AI agent that knows all of it. Next is Orrery, the context layer for AI.",
+      did: ["North Star, live at north-star.atem-lab.com: canvas, tasks and conversations for an idea, with an agent that answers from all of it.", "Orrery, the context layer for AI: coming soon, with a waitlist on atem-lab.com.", "atem-lab.com itself and the lab's shared design kit."],
+      tags: ["TypeScript", "React", "three.js", "Firebase", "LLM agents"],
     },
     check24: {
       org: "CHECK24 Autoteile", role: "Working Student, Full-stack", where: "Munich",
@@ -176,6 +184,7 @@ window.CONTENT = {
   const extra = {
     onlypanels: { date: "2026-11", when: "Nov 2026" },
     forge: { date: "2026-11", when: "Nov 2026" },
+    polier: { date: "2026-11", when: "Nov 2026" },
     harmos: { date: "2026-08", when: "Aug 2026" },
     bugsense: { date: "2026-04", when: "Apr 2026 —" },
     steward: { date: "2026-10", when: "Oct 2026 —" },
@@ -238,6 +247,19 @@ window.CONTENT = {
         "Build for unseen parts: no threshold chosen on the nine practice parts.",
         "Models compared by measurement: Claude Opus, several OpenAI models and open-weight VLMs served with vLLM on RTX PRO 6000s.",
         "Shipped as a Docker image through CI to the organisers' registry; a push to main is a submission.",
+      ],
+    },
+    polier: {
+      summary: "Second place at the AI Under Construction hackathon (Challenge A), built by a team of three in a weekend. An estimator gets a tender's bill of quantities and must decide what to price, what to question and where the risk sits. Rules find the trouble first; every finding carries an item number and the quoted passage, or it isn't shown.",
+      flow: ["Tender mail", "GAEB / PDF", "Checks", "Findings", "Questions", "Prices", "Bid"],
+      parts: [
+        ["parsers", "GAEB XML, GAEB 90, PDF with a text layer and Excel into one LV tree of sections and items"],
+        ["checks", "deterministic rules and a missing-item check first, then Claude for contradictions and unclear scope"],
+        ["web/", "React + three.js: a map of the whole LV with the problem items in place, the PDF beside it"],
+      ],
+      decisions: [
+        "No evidence, no finding: \"nothing found\" and \"no reliable price\" are valid results.",
+        "The LV text stays German and is never translated in place.",
       ],
     },
     northstar: {
@@ -344,7 +366,7 @@ window.CONTENT = {
   window.CONTENT.availability = "Open to full-time roles · Munich / EU";
   window.CONTENT.languages = [["Turkish", "Native"], ["English", "C1"], ["German", "A2"]];
   window.CONTENT.timeline = [
-    { date: "2026-10", end: "now", lane: "work", title: "Granat · Manage&More", role: "Co-founder", text: "Co-founding Granat in UnternehmerTUM's Manage&More: a context layer for AI.", tags: [] },
+    { date: "2026-10", end: "now", lane: "work", title: "ATEM · Manage&More", role: "Co-founder", text: "Co-founding ATEM (atem-lab.com), a software lab in UnternehmerTUM's Manage&More: tools that give AI the context it needs. North Star is live, Orrery (the context layer for AI) is next.", tags: [] },
     { date: "2026-07", end: "now", lane: "work", title: "CHECK24", role: "Working Student, Full-stack", text: "Customer area and aftersales for CHECK24 Autoteile.", tags: ["PHP", "Symfony", "React", "SQL"] },
     { date: "2024-09", end: "2026-03", lane: "work", title: "NextAim", role: "Working Student, Software", text: "Web, iOS and Android with Expo; owned App Store / Play releases. AI chat on Azure LLMs, a Supabase transport management system, Auth0 / Cognito / RLS, Stripe.", tags: ["React Native", "Next.js", "Supabase", "Stripe"] },
     { date: "2024-04", end: "now", lane: "edu", title: "TUM", role: "M.Sc. Informatics", text: "Thesis (since Apr 2026): BugSense, the software of an AI-based UTI diagnostic, built so that IVDR and AI Act obligations hold by architecture.", tags: [] },

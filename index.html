@@ -51,11 +51,12 @@ const GANTT = [
   { key: "tum", label: "TUM · M.Sc.", short: "TUM", lane: "edu", from: "2024-04", to: "now" },
   { key: "thesis", label: "↳ BugSense", short: "↳ thesis", lane: "edu", from: "2026-04", to: "now", hot: true },
   { key: "nextaim", label: "NextAim", short: "NextAim", lane: "work", from: "2024-09", to: "2026-03" },
-  { key: "startup", label: "Manage&More · co-founder", short: "Manage&More", lane: "work", from: "2026-10", to: "now", hot: true },
+  { key: "startup", label: "ATEM · co-founder", short: "ATEM", lane: "work", from: "2026-10", to: "now", hot: true },
   { key: "check24", label: "CHECK24", short: "CHECK24", lane: "work", from: "2026-07", to: "now" },
 ];
 const ALIASES = {
   onlypanels: ["onlypanels", "only panels", "solar", "reonic", "heat pump", "battery", "photovolta"],
+  polier: ["polier", "under construction", "construction", "bill of quantities", " boq", "gaeb", "tender", "estimat"],
   forge: ["prompt to cad", "prompt-to-cad", "sphere", "forge", "cadquery", " step file", "text to cad"],
   harmos: ["harmos", " cad"], bugsense: ["bugsense", "bug sense", " uti", "thesis", " tez", "medical", "diagnos"],
   steward: ["steward", "talk to your building", "your building", "synera", "indoor", "navigation", "industrial agents"], sharksight: ["sharksight", "shark", " bmw"],
@@ -384,15 +385,17 @@ function* offlineTwin(raw) {
       : p.live ? "I've put the live site on the right. It's real, you can click around in it." : "No public demo for this one, so the right side shows how it's put together.");
     yield X("open_project", { id: pid }); return;
   }
-  if (has(q, ["granat", "startup", "start-up", "founder", "founding", "kurucu", "girişim", "manage&more", "manage and more", "manage & more", "unternehmertum", "context layer"])) {
-    yield T("Since October 2026 I'm co-founding Granat with a friend in UnternehmerTUM's Manage&More: a context layer for AI."); yield X("show_timeline"); return;
+  if (has(q, [" atem", "atem-lab", "atem lab", "orrery", "software lab", "granat", "startup", "start-up", "founder", "founding", "kurucu", "girişim", "manage&more", "manage and more", "manage & more", "unternehmertum", "context layer"])) {
+    yield T("Since October 2026 I'm co-founding ATEM (atem-lab.com) with Melike Köse, a software lab built within UnternehmerTUM's Manage&More. We build tools that give AI the context it needs to be useful at work: North Star is live, and Orrery, the context layer for AI, is next."); yield X("show_timeline"); return;
   }
   if (has(q, ["timeline", "career", "experience", "history", "journey", "worked", " jobs", " job ", "employ", " path", "roadmap", "deneyim", "kariyer", "tecrübe", "background", "havelsan", "nextaim", "check24"])) {
     yield T("Here's my path so far, work and studies. Click any bar for the full story."); yield X("show_timeline"); return;
   }
-  if (has(q, [" won", " win", "award", "prize", "hackathon", "1st", "first place", "ödül", "birinci", "kazan"])) {
+  if (has(q, [" won", " win", "award", "prize", "hackathon", "1st", "2nd", "first place", "second place", "ödül", "birinci", "ikinci", "kazan"])) {
     const w = C.projects.filter((p) => p.award);
-    yield T(`${w.length === 2 ? "Two firsts" : "First places"} in November 2026: ${w.map((p) => `${p.title} at ${p.award.split(" · ").slice(1).join(" · ")}`).join(", and ")}. They're marked ★ in the list.`);
+    const at = (p) => `${p.title} at ${p.award.split(" · ").slice(1).join(" · ")}`;
+    const first = w.filter((p) => p.award.startsWith("1st")), rest = w.filter((p) => !p.award.startsWith("1st"));
+    yield T(`${first.length === 2 ? "Two firsts" : "First places"} in November 2026: ${first.map(at).join(", and ")}${rest.length ? `; and ${rest.map((p) => `${p.award.split(" · ")[0]} with ${at(p)}`).join(", ")}` : ""}. They're marked ★ in the list.`);
     yield X("show_projects"); return;
   }
   if (has(q, ["project", "built", " build", "portfolio", " demo", "work on", "side project", "proje", "neler yaptın", "show me what", "what have you made"])) {
